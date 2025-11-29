@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Connected Clients</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    .node-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-left: 0;
+      list-style: none;
+    }
+    .node-badge {
+      background: #e3e8ee;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.95em;
+      color: #2a3a4d;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+    .ensemble-badge {
+      background: #d1e7dd;
+      color: #155724;
+    }
+    .observer-badge {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+<a href="console.html" style="text-decoration: none; color: #007bff;">Go to Zookeeper Dashboard</a>
+<h2>Zookeeper Connected Clients</h2>
+<label for="cluster">Cluster:</label>
+<select id="cluster"></select>
+<br><br>
+<div id="nodes" style="margin-bottom: 1em;"></div>
+<div id="clients" style="margin-bottom: 1em;"></div>
+<script src="connectedClients.js?v=2"></script>
+</body>
+</html>

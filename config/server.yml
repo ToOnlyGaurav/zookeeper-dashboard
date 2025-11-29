@@ -1,0 +1,33 @@
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+logging:
+  level: INFO
+  loggers:
+    com.gaurav: DEBUG
+  appenders:
+    - type: console
+    - type: file
+      threshold: INFO
+      logFormat: '%-6level [%d{HH:mm:ss.SSS}] [%t] %logger{5} - %X{code} %msg%n'
+      currentLogFilename: /tmp/application.log
+      archivedLogFilenamePattern: /tmp/application-%d{yyyy-MM-dd}-%i.log.gz
+      archivedFileCount: 7
+      timeZone: UTC
+      maxFileSize: 10MiB
+
+zookeepers:
+  - name: DC1
+    connectString: zookeeper_dc_1:2181,zookeeper_dc_2:2181,zookeeper_dc_3:2181
+    sessionTimeoutMs: 5000
+    connectionTimeoutMs: 5000
+    version: 0
+  - name: DC2
+    connectString: zookeeper_dc_1:2181
+    sessionTimeoutMs: 5000
+    connectionTimeoutMs: 5000
+    version: 0

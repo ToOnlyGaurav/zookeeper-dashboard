@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zookeeper Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    #children { margin-top: 1em; }
+    .child { cursor: pointer; color: blue; text-decoration: underline; }
+    .child:hover { color: darkblue; }
+    #data { margin-top: 1em; background: #f8f8f8; padding: 1em; border-radius: 4px; }
+    .children-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 22px;
+      margin-top: 1em;
+      padding: 0;
+    }
+    .child-card {
+      background: #f8f8f8;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.92em;
+      font-weight: 500;
+      color: #2a3a4d;
+      border: 1px solid #e3e8ee;
+      transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+      min-height: 32px;
+      max-width: 220px;
+      margin: 0 auto;
+      user-select: none;
+      outline: none;
+      word-break: break-all;
+    }
+    .children-grid .child-card:nth-child(even) {
+      background: #f0f4fa;
+    }
+    .children-grid .child-card:nth-child(odd) {
+      background: #fff;
+    }
+    .child-card:hover, .child-card:focus {
+      background: #e0e7ef !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      border: 1px solid #b3c2d4;
+      color: #1a2a3d;
+    }
+    .node-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-left: 0;
+      list-style: none;
+    }
+    .node-badge {
+      background: #e3e8ee;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.95em;
+      color: #2a3a4d;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+    .ensemble-badge {
+      display: none;
+    }
+    .observer-badge {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+<a href="connectedClients.html" style="text-decoration: none; color: #007bff;">Go to Connected Clients</a>
+<h2>Zookeeper Dashboard</h2>
+<label for="cluster">Cluster:</label>
+<select id="cluster"></select>
+<br><br>
+<div id="nodes" style="margin-bottom: 1em;"></div>
+<label for="path">Path:</label>
+<input type="text" id="path" value="/" size="40">
+<button onclick="loadPath()">Load</button>
+<button id="upBtn" type="button">Up</button>
+<div id="result"></div>
+<div id="clients" style="margin-bottom: 1em;"></div>
+<script src="console.js?v=1"></script>
+</body>
+</html>
